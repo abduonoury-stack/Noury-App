@@ -7,6 +7,7 @@ on:
     paths:
       - 'Noury_App.zip'
       - '.github/workflows/build-noury-app.yml'
+      - '.github/workflows/main.yml'
 
 permissions:
   contents: read
@@ -51,6 +52,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+
+      # Keep one signing identity for the independent transfer app across builds.
+      - name: Restore stable transfer signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: noury-transfer-debug-keystore-v1
 
       - name: Build APK
         run: |
